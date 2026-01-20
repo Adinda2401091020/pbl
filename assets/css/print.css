@@ -1,0 +1,67 @@
+/* ============================================================ */
+/* Print Stylesheet untuk Surat Permohonan dan Pengantar */
+/* ============================================================ */
+
+@media print {
+    /* Hapus scroll dan margin default */
+    body {
+        margin: 0;
+        padding: 0;
+        background: white;
+    }
+
+    /* Optimalkan container untuk print */
+    .container {
+        max-width: 100%;
+        margin: 0;
+        padding: 20mm;
+        border: none;
+        page-break-inside: avoid;
+    }
+
+    /* Untuk header */
+    .header {
+        page-break-inside: avoid;
+    }
+
+    /* Jangan print elemen tombol dan navigasi */
+    button,
+    .btn,
+    .navbar,
+    .sidebar,
+    nav,
+    header,
+    footer {
+        display: none !important;
+    }
+
+    /* Optimasi tabel untuk print */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    /* Warna background untuk print */
+    .status-badge {
+        border: 1px solid #000 !important;
+    }
+}
+
+/* Responsive untuk layar kecil */
+@media screen and (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+
+    .row {
+        grid-template-columns: 1fr !important;
+    }
+
+    .section h2 {
+        font-size: 14px;
+    }
+
+    .header h1 {
+        font-size: 18px;
+    }
+}
